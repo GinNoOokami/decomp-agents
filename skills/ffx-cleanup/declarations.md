@@ -40,6 +40,8 @@
   inventing one.
 - **Value sets → `typedef enum`** in the domain header; derived masks and `X_START`/`X_END`/`NUM_X`
   ranges stay `#define`s.
+- **Flag enum values as hex literals** (`= 0x1, 0x2, 0x4, 0x8`), not `1 << n`: the asm shows the
+  mask, so the literal is what a reader greps for and connects (user, 2026-11-28).
 - **First member of a set needed → add the whole set** (SDK groups copied with real names from
   ref/globe or sce-sdk headers). Prototypes and structs stay used-only.
 - **Used in one function only → a `const` local** at the top of it; used across a TU → a file
