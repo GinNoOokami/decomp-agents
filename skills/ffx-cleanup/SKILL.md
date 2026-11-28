@@ -113,7 +113,7 @@ first candidate plus its reason beats asking (user, 2026-11-26).
 - [ ] `argN` gone: parameters named from callee/Switch/role
 - [ ] m2c temps gone or named; aliases of globals removed (compiled)
 - [ ] fields/globals the function settles renamed everywhere, redundant comments dropped
-- [ ] magic numbers → existing enums/defines, or new ones (compiled)
+- [ ] magic numbers → existing enums/defines, or new ones (compiled); value sets and flag bits = `typedef enum`, `#define` only for derived masks/ranges (read declarations.md first)
 - [ ] `x -= 1` → `x--`, `!= 0` on truth tests, redundant casts/parens, init at declaration
 - [ ] guard clauses where they match; no goto
 - [ ] comments only for meaning the code can't show; edge values checked
