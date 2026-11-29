@@ -85,6 +85,8 @@ Per-file cleanup is large and rare, so reworking an applied change costs more th
    above the definition, `func_` kept.
 3. **Declarations** (declarations.md): move m2c's extern lines (`tidy_externs.py` proposes a
    placement; per-TU codegen evidence overrides it), fix prototypes from callee/Switch evidence.
+   Callee leads for the moved externs: `swfunc.py FUNC --calls` (PS2 calls beside Switch's; a `?`
+   row is a lead, check its arguments), not a hand comparison of the two bodies.
 4. **Names inside the function** (naming.md): parameters from callee or Switch, then locals, then
    the struct fields and globals the function touches (rename every use: grep `\.field\b` and
    `->field\b` across `src/` and `include/`).

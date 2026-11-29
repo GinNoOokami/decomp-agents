@@ -32,7 +32,8 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
   or unresolved names (its summary says how many), and it never sees .rodata/.data layout.
 - **Hint requests** ("tips", "suggestions", "hints"): do the procedure's first two steps, match it
   in scratch (full build), then list **all** remaining changes against their WIP in one reply, plus
-  any warnings the match still has. No drip-feeding one hint per turn (user, 2026-11-28: "Stop drip
+  any warnings the match still has. Build the list from `variant.py SRC FUNC -e e.py --diff NAME`
+  (the match as a diff against their current file and headers), not from prose. No drip-feeding one hint per turn (user, 2026-11-28: "Stop drip
   feeding the hints... you used to do a full match, then provide all hints in context against my
   WIP"). If no match is found, say so and give every verified change plus where it's still stuck.
 - **Two phases.** While the user is turning m2c into C, review behaviour and control flow only;
