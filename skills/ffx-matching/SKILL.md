@@ -73,18 +73,19 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
    be matched, or (b) a simple function stays off after two or three natural variants.
 2. **Gather counterparts before guessing:** Switch (`swfunc.py FUNC`; with a stale or missing row, the
    full list in `builds/switch/out/functions.tsv` + `swfunc.py --sw`, never `swx2/shared.tsv`), PC
-   (`builds/pc/out/`), the ref
-   repos (khasinski `tu_map.tsv`, Rozelette, `ref/globe` Sony sources), matched siblings in the TU.
-   **khasinski's matched C for this function**, not just its TU row: `khfunc.py FUNC --pull` (their
-   counterpart, body, when it became C, their flags vs ours). A ref body close to
-   ours that matches there while ours doesn't = a build difference (flags, assembler, types), so run
-   the flag check before any shape-hunting (func_001B8920: their plain `for` loop was ours; ~30
-   variants and a `-fno-gcse` detour before anyone looked). Their types and levers stay leads.
+   (`builds/pc/out/`), `ref/globe` Sony sources, matched siblings in the TU.
    PC keeps helper boundaries that Switch inlines: an inline's real signature comes from PC. Find a
    PC body through a known PC caller's callees (TkScanControler's counterpart calls 0x889940 twice).
    Always do the Switch lookup (it is also the naming evidence); stop gathering the rest once one
-   counterpart pins the shape or the first compile matches. Parking still needs every source
-   covered (stuck.md).
+   counterpart pins the shape or the first compile matches.
+   **Other decomps' C (khasinski, Rozelette) only when struggling** (user, 2026-11-28: hints and
+   reviews come from the asm, Switch and PC, not from someone's matched body). "Struggling" = a
+   near-match stuck after the flag check and a sweep, or stuck.md. Then `khfunc.py FUNC --pull`
+   (their body, when it became C, their flags vs ours): a ref body close to ours that matches there
+   while ours doesn't = a build difference (flags, assembler, types), so run the flag check before
+   more shape-hunting (func_001B8920: their plain `for` loop was ours; ~30 variants and a `-fno-gcse`
+   detour before anyone looked). Their types and levers stay leads. Say when a hint used a ref body.
+   Parking still needs every source covered (stuck.md).
 3. **Look up the symptom** in the index below and in Troubleshooting.md's index.
 4. **Compile only through the tools:** `variant.py FILE FUNC -f snippet.c` (`--repo` when headers
    change). Check Tools.md before writing any script; extend a tool rather than add a one-off.
