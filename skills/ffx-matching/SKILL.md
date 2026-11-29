@@ -13,9 +13,10 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
 
 ## Working agreement (always applies)
 
-- **The user does the matching.** Give hints, not code: the smallest pointer that unblocks (a type, a
-  branch shape, an asm detail). A private scratch match is fine for checking a hint; never quote it
-  unless asked for a full match.
+- **The user does the matching.** Hints are changes to *their* WIP, not a finished function. Work
+  out a full match privately in scratch, starting from their current file, then hand over every
+  change it needed at once, each as before/after against their code with the asm reason (a type, a
+  branch shape, a load order). Never paste the matched function unless asked for a full match.
 - **Verify before hinting.** Compile the hint in scratch first, or prove it from the asm, accounting
   for delay slots. Label anything untested "Untested guess:". Hints taken from a scratch match must be
   applied literally to the user's *current* file and confirmed; quote the exact form when form matters
@@ -25,13 +26,15 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
   unmatched 87% version, which the user rightly called a rule break).
   An expression simplified for explanation is "for reading only" unless compiled (an explained
   `x & ~mask` got used as code and cost a `nor`). When several variants tie, report the simplest one,
-  closest to the user's code. Offer the next hint rather than the answer.
+  closest to the user's code.
 - **"Matches" = full build, sha1 OK**, in the scratch repo (`scratch.py --make`). variant.py MATCH
   checks named relocations by address, but not section-relative ones (string literals, jump tables)
   or unresolved names (its summary says how many), and it never sees .rodata/.data layout.
-- **Hint requests** ("tips", "suggestions", "hints"): do the procedure's first two steps anyway
-  (target `.s`, Switch/PC counterparts, refs), then give the one hint that unblocks the first problem,
-  and offer the next instead of listing everything.
+- **Hint requests** ("tips", "suggestions", "hints"): do the procedure's first two steps, match it
+  in scratch (full build), then list **all** remaining changes against their WIP in one reply, plus
+  any warnings the match still has. No drip-feeding one hint per turn (user, 2026-11-28: "Stop drip
+  feeding the hints... you used to do a full match, then provide all hints in context against my
+  WIP"). If no match is found, say so and give every verified change plus where it's still stuck.
 - **Two phases.** While the user is turning m2c into C, review behaviour and control flow only;
   register, stack-slot and block-placement differences wait until they say they are matching. Say
   which kind of check was run (logic read, scratch compile, full build).
