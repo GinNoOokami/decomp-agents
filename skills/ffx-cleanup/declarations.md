@@ -54,6 +54,13 @@
   (the soft-float calls depend on it, Troubleshooting case 20); an int define in a float context
   (`unk114 *= ENCOUNT_CHANCE_SCALE`) folds to the same constant.
 - **Literal case is clang-format's** (`NumericLiteralCase`): don't hand-convert `F`/`f`.
+- **Booleans (held, user 2026-11-30: not added yet, ask before using):** `TRUE`/`FALSE` would come
+  from the SDK's own `eetypes.h` (g242: `#define FALSE 0`, `#define TRUE (!FALSE)`, both `#ifndef`
+  guarded) into our trimmed `include/sdk/eetypes.h`. `BOOL` is undecided: no core SDK header has it
+  (only the g20 pad sample's `pstypes.h`: `typedef int BOOL;`), so it would be our own
+  `typedef s32 BOOL` for flag parameters/returns (MsSetRamChrCommand `enable`); same codegen as
+  `s32`, a byte bool would add `andi 0xFF`. Either way `TRUE`/`FALSE` only in stores and returns,
+  never in tests (`x == TRUE` ≠ `x != 0`); multi-bit results (MsGetRamChrCommand's 0-3) stay `s32`.
 
 ## Structs and fields
 
