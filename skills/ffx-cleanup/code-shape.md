@@ -29,6 +29,8 @@ here every change is compiled with `variant.py -e` before it's offered, and the 
   uses it); drop redundant casts and parentheses (`(s16)fieldIndex` into an `s16` field).
 - Pointer compared with `0` → `NULL`, including at callers when a cleanup turns a return type into
   a pointer (MsGetChrTop 2026-11-28: `MsBattleChrStart`'s `!= 0` was missed).
+- Re-read every condition after renaming a parameter: MsSetRamChrCommand 2026-11-30 renamed
+  `arg2` → `enable` and left `if (enable != 0)` (user caught it).
 - Literal bases as the file has them (`>> 16` beside `>> 16`, not `>> 0x10` in one place).
 - **m2c's comma conditions** (`if (a && (s1, s2, test))`) are statements before nested tests;
   m2c's `var = 1` before a call is often argument setup for the call, not a statement.
