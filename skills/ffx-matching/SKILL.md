@@ -30,7 +30,9 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
 - **"Matches" = full build, sha1 OK**, in the scratch repo (`scratch.py --make`). variant.py MATCH
   checks named relocations by address, but not section-relative ones (string literals, jump tables)
   or unresolved names (its summary says how many), and it never sees .rodata/.data layout.
-- **Hint requests** ("tips", "suggestions", "hints"): do the procedure's first two steps, match it
+- **Hint requests** ("tips", "suggestions", "hints"): snapshot the user's file and headers *at
+  this request* (a copy from an earlier turn is stale: they edit between messages; func_001B92B0:
+  hints against an old copy told them to make changes they had already made); do the procedure's first two steps, match it
   in scratch (full build), then list **all** remaining changes against their WIP in one reply, plus
   any warnings the match still has. Build the list from `variant.py SRC FUNC -e e.py --diff NAME`
   (the match as a diff against their current file and headers), not from prose. No drip-feeding one hint per turn (user, 2026-11-28: "Stop drip
