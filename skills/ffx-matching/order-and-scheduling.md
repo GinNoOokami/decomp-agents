@@ -72,3 +72,9 @@
   group (720 orders, ~3 min). Same function: repeated `arr[i].f` with a 0x30 struct kept the `*48`
   constant from moving, so a `ThreadParam*` local was required (81 vs 72 insns in every matching
   order).
+- **Sibling functions seem to need different shapes:** find the one form that fits both before
+  calling them different. MsGetRamChrCommand / func_001B9320 (same `arr[n / 16]`, `1 << (n & 0xF)`
+  bitset): the setter needs an index local (`/ 16` written in both `if` arms is emitted twice, no
+  hoisting out of the arms); the getter broke with `i = n / 16;` *before* `bit = ...` (straight-line
+  block, statement order decides scheduler ties: 12 words reordered) but matches with it *after*,
+  which the setter also accepts. Leave-one-out on line order, not only on locals.
