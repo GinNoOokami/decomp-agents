@@ -37,6 +37,10 @@
   code now shows what a lead claimed, cut the lead to what's left (`// battle number? Switch compares
   it…` → shorter once our C shows the compare).
 
+- **`// quirk:` comments** mark matched code whose natural shape is still unknown (format and use:
+  ffx-matching stuck.md "Quirks"). Cleanup keeps them as they are; drop one only when a rematch
+  without the oddity is in the tree.
+
 ## Evidence strength
 
 - Code comments state the hypothesis with `?`; certainty words ("Certain.") never go in comments.

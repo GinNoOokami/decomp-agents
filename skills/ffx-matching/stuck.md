@@ -56,3 +56,14 @@ at, or is named in the report as skipped:
   via `variant.py --log`) including the uncovered sources, commit and push the notes; (4) full build. Best-version C only in the note
   folder, never target `.s`.
 - Parked items stay parked; don't re-propose them.
+
+## Quirks: matched, but the natural shape is unknown
+
+- **A match that needs an odd construct** (a local copying a global's address, mixed pointer/index
+  access, an unexplained helper split) is committed with a `// quirk: <what is odd>, unexplained but
+  needed for match` comment on the line, no nonmatchings entry (user, 2026-12-01: tracking without an
+  entry per oddity). List them with `git grep -n "quirk:" src`. When a later match explains one,
+  revisit every quirk with the same pattern. Cases: MsSetRamChrWeaponList (`win = btl_ply_win`),
+  func_001C0020 (save-struct pointer local; `unk3` read by index, `unk2` through the element pointer).
+- Fakes stay out: a `goto`, an asm barrier, a duplicated statement are not quirks (see SKILL.md
+  "No fake matches"); a quirk is plain C that matches but reads unnaturally.
