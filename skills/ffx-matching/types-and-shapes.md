@@ -104,4 +104,4 @@
   A local, an initializer, or a by-value bitfield parameter all put the masked value in a new
   register (MsGetRamChrAbility: 5 initializer forms and two bitfield types, all 8 words off). Only
   an assignment to the parameter (statement or a side-effect macro) gives the target. Full test
-  list: DecompNotes FFX/Cleanup.md "Packed battle ids".
+  list: DecompNotes FFX/BattleData.md "Packed battle ids".
