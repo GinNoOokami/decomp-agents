@@ -82,7 +82,7 @@
   by-value parameter masked in place) kept a later `andi 0xffff`; `u16 cur = mask & curr;` let combine
   drop it (11/37 words; another agent's full-build match, mechanism not traced). When a zero-extend
   disappears because gcc "knows" a value is narrow, narrow in place or move it into an inline's
-  parameter before reaching for barriers; 30+ earlier variants all narrowed in the initializer.
+  parameter before reaching for barriers; 30+ earlier variants all narrowed in the initializer. (General rule for barriers around selects: order-and-scheduling.md \"Conditional moves\".)
 - **Packed variable-length records:** read the count before moving the pointer (`n = p->count;
   p += 5; p += n*2` or `entries = p->entries; p = (Group*)&entries[n]`); one-expression steps
   (`p += 5 + p[0]*2`, `&p->entries[p->count]`) were 2 words off (MsBtlListGroup). Struct vs byte

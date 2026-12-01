@@ -93,8 +93,15 @@
   default = two conversions of the same select: the permuter's duplicated statement matched, the
   natural form was a `static inline` helper returning the ternary
   (`return type == 0 ? win[chr].unk158 : win[chr].unk2E8;`; the `!= 0` order and if/return forms
-  did not). The inlined return acts as the barrier/second conversion: try an inline helper when a
-  select's add order is the last difference.
+  did not).
+- **Barrier or duplicate needed around a select = try a `static inline` helper there** (two cases).
+  MsSetRamChrWeaponList: duplicated select (permuter) -> inline returning the ternary.
+  func_002D2890: `__asm__("" : "+r"(trigger))` before the release test (also khasinski's PAL match)
+  -> the per-group step as an inline with by-value `curr`/`prev` masked in place; the helper boundary
+  was visible in the PC port (`FUN_00889980`, 6 args), see types-and-shapes.md "Copy-then-mask".
+  The inline's parameter copies and return value are what the fake barrier stood for (cse/jump.c's
+  `reg_set_last` can't see through them the same way). Look for the helper in PC first; where it
+  isn't there (this battle case), the helper's split is a lead, not evidence.
 - **A global read once before a storing loop** = the source had it in a register (local, parameter,
   inline-worker parameter): global loads carry alias set 0 here (`(mem (symbol_ref ...)) 0`), so a
   read inside the loop is re-read every pass. The only matching forms used a local copy or a
