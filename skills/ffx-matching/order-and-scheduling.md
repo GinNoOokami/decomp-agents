@@ -78,3 +78,24 @@
   hoisting out of the arms); the getter broke with `i = n / 16;` *before* `bit = ...` (straight-line
   block, statement order decides scheduler ties: 12 words reordered) but matches with it *after*,
   which the setter also accepts. Leave-one-out on line order, not only on locals.
+
+## Conditional moves (movn/movz) in loops
+
+- **When the select becomes a cmove decides hoisting** (MsSetRamChrWeaponList, 2026-12-01). jump.c
+  converts `x = a; if (c) x = b` into `movn`/`movz` only when the `x = b` arm is ONE insn right after
+  the branch. Early conversion (first jump / after-cse jump) leaves `base + K` as a one-set temp that
+  loop.c hoists (`.loop`: "Insn N ... moved"); target recomputing both arm adds every pass = the
+  select was still a branch at loop time and converted in cse2's jump. Arms that stay multi-insn
+  until after gcse/loop do this: `win[chr].field` (index multiply in each arm) instead of a hoisted
+  `rec->field`. Read jump.c ~870 (cmove) and ~453 (if/else -> `x = b; if x = a`) before guessing.
+- **Arm order of a late cmove:** the conversion emits the default (`x = a`) first, then the other
+  arm's temp + cmove; sched1 keeps it (equal priority/weight). Target with the temp add BEFORE the
+  default = two conversions of the same select: the permuter's duplicated statement matched, the
+  natural form was a `static inline` helper returning the ternary
+  (`return type == 0 ? win[chr].unk158 : win[chr].unk2E8;`; the `!= 0` order and if/return forms
+  did not). The inlined return acts as the barrier/second conversion: try an inline helper when a
+  select's add order is the last difference.
+- **A global read once before a storing loop** = the source had it in a register (local, parameter,
+  inline-worker parameter): global loads carry alias set 0 here (`(mem (symbol_ref ...)) 0`), so a
+  read inside the loop is re-read every pass. The only matching forms used a local copy or a
+  worker taking the array; the natural shape is still open (user doesn't accept the copy).

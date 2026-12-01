@@ -128,7 +128,7 @@ pass differs, and a match that needs one is a lever until other files give the s
 | Symptom | File |
 |---|---|
 | Register swap, wrong saved register, extra spill/stack slot, frame size | regalloc.md |
-| Same instructions in a different order; load/store order; hoisting | order-and-scheduling.md |
+| Same instructions in a different order; load/store order; hoisting; movn/movz selects in loops | order-and-scheduling.md |
 | Exits, tail calls, switch dispatch, loop shape, branch layout, merged/duplicated tails | control-flow.md |
 | Masks, signedness, bitfields, casts, reassociation, struct/array shapes, globals | types-and-shapes.md |
 | m2c output that misleads (arguments, callee params, inlined copies) | m2c-traps.md |
