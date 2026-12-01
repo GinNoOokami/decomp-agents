@@ -46,6 +46,9 @@
   ref/globe or sce-sdk headers). Prototypes and structs stay used-only.
 - **Used in one function only → a `const` local** at the top of it; used across a TU → a file
   define next to the TU's prototypes; across TUs → the area header.
+- **Sizes of unknown structs stay literals.** An allocation/clear size whose layout isn't known yet
+  gets no const or define: it becomes `N * sizeof(T)` once the type is found (MsBtlGetItemMem
+  0x21E8/0x8A88, user 2026-12-01: "they will be derived/calculated once we know what they represent").
 - **Prefix defines with their area** (`ENCOUNT_ROLL_DIST`, `ENCOUNT_CHANCE_SCALE`).
 - **Spell derived values from their parts** when it matches: `~(1 << 0x0D | 1 << 0x0E)` over
   `~0x6000`, `count * ENCOUNT_CHANCE_SCALE` over `<< 8`, `& (ENCOUNT_CHANCE_SCALE - 1)` over `& 0xFF`,
