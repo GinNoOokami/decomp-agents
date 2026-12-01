@@ -100,3 +100,8 @@
   EE has no double FPU, so `x > 10.0`, `x / 10.0`, `x != 0.0` on an `f32` compile to soft-float
   calls; write the literal without `f`. m2c shows them as raw calls with `0x8048 << 0x2F` (10.0's
   upper bits). Only literals that stay in FPU registers (`lui 0x4380` + `mtc1` = 256.0f) are `f32`.
+- **`andi aN,aN,MASK` on an argument register = the parameter is masked in place** (`x &= MASK;`).
+  A local, an initializer, or a by-value bitfield parameter all put the masked value in a new
+  register (MsGetRamChrAbility: 5 initializer forms and two bitfield types, all 8 words off). Only
+  an assignment to the parameter (statement or a side-effect macro) gives the target. Full test
+  list: DecompNotes FFX/Cleanup.md "Packed battle ids".
