@@ -41,6 +41,9 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
 - **Two phases.** While the user is turning m2c into C, review behaviour and control flow only;
   register, stack-slot and block-placement differences wait until they say they are matching. Say
   which kind of check was run (logic read, scratch compile, full build).
+  A MATCH on code that still reads padding (`pad212E[0x19]`), raw offsets or m2c casts is not a
+  finished function: name the missing field/type first and retest with it (func_001BD1C8: the
+  `u8` pad hid that the getter's `lb` makes the field `s8`, which changed which toggle form matches).
 - **"Did I fix X?" reviews** diff the whole function in scratch and report every other structural
   difference too; never call an m2c artifact (an extra guard, a leftover tail) harmless without
   compiling it.
