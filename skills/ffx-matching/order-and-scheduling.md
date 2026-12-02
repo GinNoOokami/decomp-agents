@@ -106,3 +106,18 @@
   inline-worker parameter): global loads carry alias set 0 here (`(mem (symbol_ref ...)) 0`), so a
   read inside the loop is re-read every pass. The only matching forms used a local copy or a
   worker taking the array; the natural shape is still open (user doesn't accept the copy).
+
+## Loop pointers: which address gets stepped
+
+- **Indexed vs pointer list store is decided by the list start** (MsGetSaveWeaponList vs
+  MsSetRamChrWeaponList). Target building the store pointer as `&global` + offset and returning a
+  separate `%hi/%lo(global+off)` = `global.list[count++] = ...` (loop.c reduces the index; 87% as
+  `*p++`). Target stepping the register a select produced = `*list++` (90.5% as `list[n++]`).
+- **The stepped register sits at the field that won loop.c's giv merge** (func_001C0020 /
+  MsGetSaveWeaponAmount). `combine_givs` sorts by total benefit, then giv number; a shared
+  `base + i*22` (CSE reuses the first field's address in the inner block, or an element-pointer local)
+  collects every access and wins -> register at +0. Target at +3 with `-1(a1)` / `0(a1)` = the +3
+  access had its own address computation. `.loop` "Sorted combine statistics" shows the ranking. When
+  the reduced register comes from a conditionally executed access, the biv can't be eliminated
+  (counter kept, `bgez` count-down); a shared always-executed base gives the end-pointer compare.
+  Natural shape still open there (quirk); a pointer local for one access + index for the other matched.

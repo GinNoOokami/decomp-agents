@@ -72,3 +72,6 @@ Locations and options: `~/dev/DecompNotes/FFX/Tools.md`. Check it before writing
 - Per-TU helpers (`tidy_externs.py`, `decompile.py`) run on scratch copies only (`--repo`): some
   write their input, and changes to them get tested there before the user runs them.
 - Never leave dumps or temp files in the tree (`gcc -da` writes to cwd).
+
+- **Fresh file prefixes per variant batch:** `-f $S/x_*.c` globs pick up earlier batches' files (stale
+  snippets with other functions' bodies -> parse errors). Use a new prefix or list the files.

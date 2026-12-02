@@ -87,6 +87,10 @@
   p += 5; p += n*2` or `entries = p->entries; p = (Group*)&entries[n]`); one-expression steps
   (`p += 5 + p[0]*2`, `&p->entries[p->count]`) were 2 words off (MsBtlListGroup). Struct vs byte
   types gave identical code.
+- **Struct size rounds up to its alignment; read the alignment from a struct copy** (MsAddSaveWeapon):
+  `s32` members in a 0x16-byte record made it 0x18 (wrong array stride everywhere). A struct copy using
+  `ldl/ldr` + `lwl/lwr` with a plain `lh` at the end = alignment 2: no 4-byte members, padding
+  instead (`u8 pad8[0x14 - 0x08]`); one 16-bit member keeps the 2.
 - **Constant-size `memcpy` is inlined** (T4): a `(src|dst) & 7` test, then `ld/sd` and `ldl/ldr` loops;
   m2c shows unknown `ldl` and invents s64 arguments from a5-a7. Write `memcpy(dst, src, CONST)`.
 - **Assert strings name locals** (`"q_cnt != READ_Q_CNT"` gave the loop index `q_cnt`).
