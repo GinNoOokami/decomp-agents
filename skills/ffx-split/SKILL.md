@@ -62,12 +62,20 @@ past splits: `~/dev/DecompNotes/FFX/FileBoundaries.md`; system ranges: `FFX/Syst
    name runs in `builds/switch/out/functions.tsv` (grep a prefix). When `swfill.py` has no anchors
    ("nothing to fill"), anchor `swrun` on a `// Switch X?` lead from the area header (1DBA28:
    `--anchor MsMenuReadText`; swfill's far rows there were wrong). Order shows which functions sit
-   together; it can't place an edge (the port moves blocks, e.g. the `MsBtlRead*` block sits
-   between `MsGetDamage*` and `MsGetRom*` on Switch). `swfill.py` far from its anchors (`edgeN`
-   with big N) is unreliable. Rows drift where PS2 and Switch order a pair differently (1B3FC8:
+   together; plain adjacency can't place an edge (the port moves blocks, e.g. the `MsBtlRead*`
+   block sits between `MsGetDamage*` and `MsGetRom*` on Switch). A moved block can: compare the
+   block's neighbours on both sides in both builds (Switch neighbours' PS2 addresses via
+   `swfunc.py --sw NAME`). Different neighbours on both sides = the block moved alone (own file);
+   a function that moves with a block belongs to it (1CCA48: the trio vs `MsGetEffID`).
+   `swfill.py` far from its anchors (`edgeN` with big N) is unreliable, and between anchors where
+   Switch moved a block it names the wrong block outright (1CCA48: "Effect" names on command code);
+   check a run's names against the Switch neighbour block's PS2 addresses. No swpair row is not
+   "unpaired": read `functions.tsv` around the anchor by position (stubs are the 0x9Axxxxx copies,
+   not every 16-byte row). Rows drift where PS2 and Switch order a pair differently (1B3FC8:
    PS2 has the free worker 0x1B4218 before `MsBtlChrFreeAll` 0x1B4350, Switch after it); when sizes
    stop tracking, settle the pair by callers (`swfunc.py --callers` vs `symuse.py`) before
-   trusting a row.
+   trusting a row. When the window's functions use no data at all, say so up front: checks 2-4
+   and 8 can only say "no signal", so run the block test first and mark those rows skipped.
 4. **Edge signals** — the checklist below, cheapest first.
 5. **Decide:** each edge = the narrowest window the signals allow, then a chosen point inside it
    with its reason (goal, Switch order, reference edge). Inside the window, take the narrowest

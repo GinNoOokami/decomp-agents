@@ -28,3 +28,14 @@ keeps the cases.
   `MsMemCheck*` functions sit between unrelated blocks on Switch (`MsBtlList*`, port-only text
   functions) and their sizes track PS2's; with a static-`.bss` core and both windows data-less, the
   chosen file = the run, edges labelled as resting on no own signal.
+- **A block that moves alone is a file** (1CCA48, 2026-12-01): the data-less `MsStructClear`/
+  `MsStructFill`/`MsBattleError` trio sits after command code and before the effect file on PS2,
+  but after the effect run's end (`MsDeathSEfadeAll`) and before `MsSetHeadTarget` (PS2 0x1E49B0)
+  on Switch: different neighbours on both sides, so an own file. `MsGetEffID` (0x1CCAD8) stays
+  glued to `MsEffectEnvInit` in both builds, so the effect file starts there; the earlier note
+  called it "unpaired" because swpair had no row, though `functions.tsv` lists it by position.
+  The user's "group by name" framing found it; every data check was empty.
+- **swfill can name the wrong block** (1CCA48): the rows on 0x1CAC28-0x1CC928 carried effect
+  names; that effect run is PS2 0x1CCDF0-0x1CFF60 (swpair `MsEffectStart`/`MsMagicEffectEnd`),
+  and khasinski names the range command/target code. Map the Switch neighbour block back to PS2
+  before trusting a gap's rows.
