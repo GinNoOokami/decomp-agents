@@ -106,6 +106,14 @@
   Loops also hoist plain `&g` (MsBattleEncountExe `lw 15636(s3)`). So a plain base alone is no sign of a
   pointer local; only a plain base under an address-of needs one (`SaveData* save = &save_ram;`), since
   casts, `static const` pointers and byte-array aliases all fold.
+- **Folded `%lo(g + off)` on a read-modify-write of one field = a sub-struct starting at `off`**,
+  reached through a local pointer (`SaveMenu* menu = &save_ram.menu;`), the way
+  `SavePlayer* player = &save_ram.player[i]` matched MsGetSaveChrWeaponModel (config setter
+  func_001BD0F8, 2026-12-02). Not a pointer to the int itself (user: unnatural), not a macro or
+  cast. A plain nested field by name still keeps `%lo(g)`; only the pointer folds, and only when
+  the sub-struct starts exactly at `off` (0x3D00/0x1EC starts missed). Find the block's start and size
+  from whole-block copies (`ldl/sdl` runs at `off`) and pointer getters returning `&g + off` (Switch
+  MsGetSaveMenu = save + 0x3D0C, 0x1C bytes copied from the `conf` record).
 
 ## Floating point
 
