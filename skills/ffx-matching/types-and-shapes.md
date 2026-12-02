@@ -97,6 +97,15 @@
 - **Direct `arr[i].field` vs a pointer local** (T14): indexing a global folds a word field's offset
   into the base, giving each field its own address register; several copies of one address = direct
   indexing in the source.
+- **`%lo(sym + off)` vs `%lo(sym)` + big offsets: address-of vs field access** (save_ram, 2026-12-01;
+  RTL of MsGetSaveWeaponAmount variants). With the global used directly, `&g.arr[i]` (or `g.arr`
+  decaying) expands to `(high (const (plus g 0x449C)))`: the member offset folds into the relocation
+  and fields come as small offsets off that pointer (MsGetSaveWeaponList: `%lo(save_ram + 0x449C)`,
+  `lbu 2/3(t1)`). A field read/write by name (`g.arr[i].f`, `g.gil`) keeps plain `%lo(g)` and puts
+  member + field offset in the load/store (`lbu 0x449F(reg)`; MsPayGIL `lw 0x3D48($3)`, no loop).
+  Loops also hoist plain `&g` (MsBattleEncountExe `lw 15636(s3)`). So a plain base alone is no sign of a
+  pointer local; only a plain base under an address-of needs one (`SaveData* save = &save_ram;`), since
+  casts, `static const` pointers and byte-array aliases all fold.
 
 ## Floating point
 
