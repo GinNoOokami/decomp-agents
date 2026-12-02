@@ -59,6 +59,14 @@
 
 ## Compiler quirks
 
+- **An `inline` function's body moves to the end of its object** (func_001BE200, 2026-12-01). gcc 2.95
+  defers the out-of-line copy of a non-static `inline` function to the end of the file; an `extern
+  inline` definition followed by a plain one does the same (the plain one inherits the flag). Each
+  shifted everything after the getter by its size (sha1 fail; variant.py still MATCHes both
+  functions, since it compares one function). So a function that sits in place in the target was not
+  inline in its own file; an inlined helper there must be `static inline` under another name, or a
+  macro.
+
 - ee-gcc 2.9 has no `-iquote` (the dir becomes a second input file); its cpp prints a bare `#define`
   for every macro with `-dD`.
 - **After a rename, also compile with `-DNON_MATCHING`:** `#ifndef NON_MATCHING` blocks hold C the

@@ -64,6 +64,7 @@ at, or is named in the report as skipped:
   needed for match` comment on the line, no nonmatchings entry (user, 2026-12-01: tracking without an
   entry per oddity). List them with `git grep -n "quirk:" src`. When a later match explains one,
   revisit every quirk with the same pattern. Cases: MsSetRamChrWeaponList (`win = btl_ply_win`),
-  func_001C0020 (save-struct pointer local; `unk3` read by index, `unk2` through the element pointer).
+  func_001C0020 (save-struct pointer local; `unk3` read by index, `unk2` through the element pointer;
+  an inline `func_001BE200` getter gives the same code but moves the getter: ruled out).
 - Fakes stay out: a `goto`, an asm barrier, a duplicated statement are not quirks (see SKILL.md
   "No fake matches"); a quirk is plain C that matches but reads unnaturally.
