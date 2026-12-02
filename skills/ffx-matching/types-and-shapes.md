@@ -114,6 +114,13 @@
   the sub-struct starts exactly at `off` (0x3D00/0x1EC starts missed). Find the block's start and size
   from whole-block copies (`ldl/sdl` runs at `off`) and pointer getters returning `&g + off` (Switch
   MsGetSaveMenu = save + 0x3D0C, 0x1C bytes copied from the `conf` record).
+- **`lui 0xffff` + `ori 0xfffX` mask where `addiu -N` would do = a constant the front end folded as
+  unsigned = a literal in the source text (macro, not inline function)** (config setters, 2026-12-02,
+  `rtl.py --diff`). `(u32)w & ~(1 << 1)` folds in the tree to `(const_int 4294967293)`, out of `addiu`
+  range, so `lui/ori`. An inline helper `SetBit(bit, on)` gets `bit` only at RTL inlining, where the
+  folder makes the canonical `-3` and emits `addiu`; `u32` types in the helper don't help, neither does
+  a `u32 mask` local. Only masks 0xFFFF8000+ can tell: 0xFFFEFFFF (bit 16) takes `lui/ori` either way,
+  so test helpers on a low bit (the user's helper matched bit 16, missed bits 1 and 3).
 
 ## Floating point
 
