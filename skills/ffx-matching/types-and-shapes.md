@@ -129,6 +129,10 @@
   `%lo(sym)` + offset loads was written as field reads, not through a pointer taken with `&`. Forms that
   all fold the same way: `(SaveData*)` byte alias, static const pointer, `(u32)` cast; an inline getter is
   ruled out (build-and-asm.md). Untested: a macro that declares and assigns the pointer.
+- **A struct's trailing array reached through a separate local** (MsGetExcelDataNum, `BattleDataTable`
+  `entries[0]` at +8): matched only with its own `entries` local; one-statement forms
+  (`table->entries[i].f`) fold the +8 into the access. Watch for the same pattern on other
+  header-plus-entries tables; a shared macro is a candidate (user).
 
 ## Floating point
 
