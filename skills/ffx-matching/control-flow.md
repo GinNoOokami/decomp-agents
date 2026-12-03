@@ -85,6 +85,16 @@
   strength reduction, so a pointer stepped apart from the counter is in the source (`if (x == *p++)
   return i + 4;` in `for (i = 0;; i++)`; 180 indexed forms failed). A bounded `for`
   loop is reduced by gcc itself. Read raw `-dL` `.loop` output (rtl.py's cut dumps drop it).
+- **Short search loops nested in a loop** (MsDebugFullItem, parked; RTL dumps 2026-12-03): jump.c's
+  `duplicate_loop_exit_test` copies a `for`/`while` body under 20 insns with no label in front of the
+  loop (the "peeled" `a[0]` test m2c shows), and the copy's mismatch branch enters the loop mid-way, so
+  loop.c logs `Loop at N ignored due to multiple entry points` (with or without gcse); the outer scan then
+  hoists the inner address as a constant shared with outer stores. A base rebuilt per outer pass in front
+  of an inner loop means loop.c *accepted* that inner loop (inner loops run first; the outer scan skips
+  `REGNO >= max_reg_before_loop`). Accepted natural forms seen: explicit `a[0]` test + `while (++j < N)`,
+  `do {} while`, a call in the body (MsSaveItemUse) — all strength-reduced; a search ended by `j = N` or a
+  found flag keeps `j * 2` (`Increment value can't be calculated`) but isn't peeled. Check the `.loop`
+  dump's "ignored"/"phony" lines before trying loop forms.
 - **No unrolling at -O2:** straight-line target code = straight-line source (a constant 3-pass loop
   stayed a loop, func_001596A8).
 - **Multi-array loops:** the strength-reduced pointer starts at the array stored last in the body; the
