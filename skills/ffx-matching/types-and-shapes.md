@@ -122,6 +122,13 @@
   written in the caller/macro text. Fail: `~(1 << bit)`/`~flag` computed inside an inline helper (folded at
   RTL inlining), an `s32` parameter (converts to -3 at the call site), a `u32 mask` local. Only masks
   0xFFFF8000+ can tell: 0xFFFEFFFF (bit 16) takes `lui/ori` either way, so test helpers on a low bit.
+- **Relocation form tells address-of from field read on a global struct array** (MsGetSaveWeaponAmount
+  investigation, 2026-12-01; RTL read then, not re-verified since): `&save_ram.weapon[i]` folds the field
+  offset into the relocation (`%lo(save_ram + 0x449C)`), a `save_ram.weapon[i].f` read keeps `%lo(save_ram)`
+  and puts the offset in the load, and loops hoist the plain `&save_ram`. So a target with plain
+  `%lo(sym)` + offset loads was written as field reads, not through a pointer taken with `&`. Forms that
+  all fold the same way: `(SaveData*)` byte alias, static const pointer, `(u32)` cast; an inline getter is
+  ruled out (build-and-asm.md). Untested: a macro that declares and assigns the pointer.
 
 ## Floating point
 
