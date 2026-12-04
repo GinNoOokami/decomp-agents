@@ -27,6 +27,11 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
   An expression simplified for explanation is "for reading only" unless compiled (an explained
   `x & ~mask` got used as code and cost a `nor`). When several variants tie, report the simplest one,
   closest to the user's code.
+- **"Can it match with X?" gets yes or no first.** "Yes" only with a compiled MATCH of a form that
+  uses X alone, nothing outside it (no extra literal, cast or local); quote that form. A match that
+  needs something beyond X is "no form found yet", then the closest X-only score and the form that
+  does match. Never "no, impossible" without a pass-rule proof (MsSetSavePlyJoined, 2026-12-03: "yes"
+  for an enum-only setter whose match needed a literal `<< 4`; `(joined & 1) * FLAG` was found after).
 - **"Matches" = full build, sha1 OK**, in the scratch repo (`scratch.py --make`). variant.py MATCH
   checks named relocations by address, but not section-relative ones (string literals, jump tables)
   or unresolved names (its summary says how many), and it never sees .rodata/.data layout.

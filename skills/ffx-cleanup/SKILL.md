@@ -82,6 +82,10 @@ Per-file cleanup is large and rare, so reworking an applied change costs more th
    Switch bodies of lead-named callers (naming.md). Note what Switch inlines. When neighbouring
    functions all show wrong swfill rows (1BC308 item getters, 2026-12-03), pair the whole run once
    with `swrun.py FUNC -n 10` instead of one lookup per function.
+   Run position is only a lead, also for the leads given for the *next* functions: read each
+   neighbour's asm (which bit, offset or callee it touches) before naming it, even as a lead
+   (1BE0C0 run, 2026-12-03: run-position leads put MsSetSavePlyLeft on func_001BE148, which writes
+   bit 2 = MsSetSavePlyFix; Switch moved MsExchangeSaveParty between them).
 2. **Decide the function name** (naming.md): Switch name with body + position checked →
    `rename.py OLD NEW --switch` (applies when clean). No Switch symbol → a `// Name?` lead comment
    above the definition, `func_` kept.
