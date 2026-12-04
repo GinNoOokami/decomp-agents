@@ -108,6 +108,9 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
    the RTL dumps and gcc source, work out which source shapes satisfy it, test only those. Reading one
    pass is cheaper than many builds and answers *why* (func_00163950 / func_00255158: ~15 variants
    over a session, 83-90%, none natural, gcc source never opened).
+   Loop-shape gaps (hoisted or per-pass bases, stepped vs indexed addresses, peeled first tests): read
+   the `.loop` dump's `Loop ... ignored` / `phony` / `giv ...` lines first (MsDebugFullItem: the
+   deciding "multiple entry points" line came after ~5 rounds of loop variants; control-flow.md).
 7. **Stubborn:** stuck.md (cover every idea source, tried tables, parking).
 8. **After a match:** full build (never while the user is building: `pgrep make` first). Once the
    match is in the tree (not for one that exists only in scratch): offer `tidy_externs.py`; rename

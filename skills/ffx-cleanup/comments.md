@@ -59,3 +59,6 @@
 
 - `//` line comments in our code (src/, include/ outside include/sdk/), never `/* */`; struct offset
   tags `/* 0xNN */` are the exception. SDK headers keep block style.
+- **Line length before formatting:** keep a new comment within the 120-column limit when writing it
+  (`awk 'length>120'` on the file); clang-format otherwise wraps the declaration itself (MsSetUseItem,
+  MsDebugZeroItem field comments, 2026-12-03).
