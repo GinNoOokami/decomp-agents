@@ -85,6 +85,8 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
    (`builds/pc/out/`), `ref/globe` Sony sources, matched siblings in the TU.
    PC keeps helper boundaries that Switch inlines: an inline's real signature comes from PC. Find a
    PC body through a known PC caller's callees (TkScanControler's counterpart calls 0x889940 twice).
+   When a run of neighbours all show wrong swfill rows, pair the whole run once with
+   `swrun.py FUNC -n 10` (1BC308 item getters, 2026-12-03: five separate lookups).
    Always do the Switch lookup (it is also the naming evidence); stop gathering the rest once one
    counterpart pins the shape or the first compile matches.
    **Other decomps' C (khasinski, Rozelette) only when struggling** (user, 2026-11-28: hints and

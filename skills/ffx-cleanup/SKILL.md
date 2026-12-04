@@ -79,7 +79,9 @@ Per-file cleanup is large and rare, so reworking an applied change costs more th
 
 1. **Read the counterparts.** Switch: `swfunc.py FUNC` (alpha strings print first); no row is not
    "no name": check `swrun.py FUNC`, neighbours in `builds/switch/out/functions.tsv`, and the
-   Switch bodies of lead-named callers (naming.md). Note what Switch inlines.
+   Switch bodies of lead-named callers (naming.md). Note what Switch inlines. When neighbouring
+   functions all show wrong swfill rows (1BC308 item getters, 2026-12-03), pair the whole run once
+   with `swrun.py FUNC -n 10` instead of one lookup per function.
 2. **Decide the function name** (naming.md): Switch name with body + position checked →
    `rename.py OLD NEW --switch` (applies when clean). No Switch symbol → a `// Name?` lead comment
    above the definition, `func_` kept.

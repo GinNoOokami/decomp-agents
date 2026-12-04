@@ -37,6 +37,9 @@
 - **Out-parameters:** plain names by default (MsBtlListCDpos `s32* groupIndex`). Only when a
   descriptive local holds the same value, the parameter gets an `out` prefix (`outGroupIndex`).
   Never `-Out` suffixes or `p` prefixes.
+- **A local filled from a call's out-parameter takes that parameter's word** (MsSetItemWindow: `num`
+  for MsSaveItemTypeBuffer's `s32* num`, not `slotCount`). Check new names against the callee's
+  parameter names before reporting.
 - **Plural for an array base that gets indexed** (`entries`, `&entries[n]`), **singular for a
   pointer that walks** (`entry++`). Apply across the TU.
 - **A variable reused for a second meaning** (count, then chance out of 256) keeps one name when the
