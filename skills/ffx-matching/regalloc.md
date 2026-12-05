@@ -89,3 +89,8 @@ Cheapest checks first; `vsweep pack` covers several of them in one call.
   permutations, func_00163450).
 - **Narrow types add extensions:** an `s8` counter loaded with `lb` and decremented must be `s32`
   (174 -> 98 diff); byte-typed params kept across a call add one too (TkSetEventNewGame).
+- **An extra `= 0` init renumbers every later pseudo and can move argument registers** (MsAddLoveParam,
+  0x1BF930): the init form pushed `amount` from `a1` to `a2` and the index shift into `a1` (+1 word);
+  `rtl.py --diff` showed the only RTL change was the leading `(set p 0)`. Splitting the add,
+  `love = save_ram.loveParam[i]; love += amount;`, matched (permuter, 34 iterations, after ~16 hand
+  forms). Try the load and the arithmetic as separate statements before type or return-shape changes.
