@@ -120,6 +120,12 @@
   constant were the other keys there). Ternary / `x == K` -> `xori`+`sltiu`.
 - **The same global written on each path of an if/else** with a shared join store = stores inside
   both branches, cross-jumped (func_00159CC8).
+- **A shared tail in the target may be cross-jumped per-branch code** (MsGetSaveCommand, MsSetSaveCommand,
+  2026-12-04): sibling-style per-branch read-modify-writes merged behind the join once their registers
+  matched; the merged address register also explained an unfolded `%lo(g)` + offset in one branch (no
+  pointer local needed). Before writing a shared-store version, compile the per-branch shape and read
+  its listing: partial merges (one branch jumping into the other's `or`/`sh`) mean the structure is right
+  and only registers differ.
 - **Cross-jumping** (jump.c, after reload) merges only register-identical tails; a duplicated copy of
   source keeps every copy (394 vs 244 words, even 4 identical unpack blocks), but calls whose argument
   setups end the same do merge (two CdReadRetry calls, as MSVC did on PC), and so do identical

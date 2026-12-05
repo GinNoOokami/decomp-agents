@@ -7,6 +7,10 @@
   21 words alone and was needed).
 - A better score on an implausible path (gotos, steering) is a dead end near the exit, not progress
   (ReadQEntryRead: 163 -> 112 differing words, on gotos neither of us thought original).
+- MsSetSaveCommand (2026-12-04): the shared-store shape reached 7 words but needed three levers no
+  sibling had (`SaveData*` local, `bits += index`, ternary); the per-branch sibling shape scored 47 and
+  was the match (plus a block-scoped `bit`). Read the listing of a structurally plausible low scorer
+  before dropping it; a rising score paid for with oddities is the dead end.
 - Measurements beat mechanisms: when struct %, frame size or spills disagree with a theory, the theory
   needs checking and the version is a diagnostic (func_0015B490: a version called "structurally
   closer" was 175 vs 95 differing, struct 88.9 vs 94.6, wrong frame).

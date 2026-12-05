@@ -8,7 +8,8 @@ Locations and options: `~/dev/DecompNotes/FFX/Tools.md`. Check it before writing
   `--repo SCRATCH` when headers change (without it, moved prototypes become implicit declarations).
   No hand-made compile/compare scripts.
 - **variant.py traps:** `-e` replaces the first occurrence in the whole file, so anchor on text unique
-  to the function; `-e` on an INCLUDE_ASM line fails ("edit not found"), use `-f`; `-f` needs an
+  to the function (its signature line plus the next one; `s32 i;` and `id &= 0xFFF;` hit earlier functions
+  twice on 2026-12-04, failing as "undeclared"); `-e` on an INCLUDE_ASM line fails ("edit not found"), use `-f`; `-f` needs an
   existing definition (stub the INCLUDE_ASM on a scratch copy); a conflicting header prototype can be
   sidestepped with `#define func_X func_X_hdr` around the include; `--proto` also rewrites the file's
   own declaration.

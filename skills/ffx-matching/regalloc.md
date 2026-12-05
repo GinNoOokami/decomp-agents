@@ -48,6 +48,12 @@ Cheapest checks first; `vsweep pack` covers several of them in one call.
   not end a block in 2.95, so sched2 hoists those constant loads among the register saves.
 - **Loop depth** (func_0015B490): a hoisted `%hi` vs a long-lived param was a near tie (0.1026 vs
   0.1031); one extra loop level around part of the body flipped it.
+- **Block-scoped vs function-level locals** (MsSetSaveCommand, 2026-12-04; local-alloc.c `combine_regs`):
+  a variable set in two branches is a cross-block pseudo, invisible to local-alloc and never tied to a
+  dying input. Declared inside the branch (`{ s32 bit; ... }`), it is block-local: local-alloc sees it
+  first and, with sched1 hoisting `1 << id`, it took v0, pushing the shift temp and loaded word to v1
+  (the target's pattern) so the two per-branch tails became identical and cross-jumped. Symptom: a temp
+  that "should" reuse v0 lands in v1 in the target. Only `bit` needed it; `mask` block-scoped = 58 words.
 - **local-alloc pads lifetimes by one insn** (func_001596A8, `fake_birth`/`fake_death`): a pseudo
   born right after another dies conflicts on the first try. A swap between adjacent short temps =
   a sched1 order difference (often PRE-hoisted `%hi`s as fillers); read `.sched`, not the source.
