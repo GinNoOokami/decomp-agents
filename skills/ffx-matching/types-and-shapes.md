@@ -19,8 +19,11 @@ Harder case, FF7 `BattleRollStatusHit` (ff7-decomp `1153a48`): two unused differ
 if/else that scales them produce no instructions at all, yet the match needs all of them. They were
 recovered only from the PC port's disassembly, checked before parking was suggested. A target with no
 trace of a statement can still need it: when the registers or schedule stay off with no explanation,
-read the PC body line by line for computations whose results go nowhere. FFX's optimized PC port
-(MSVC) keeps such paths too.
+read the PC body line by line for computations whose results go nowhere. FF7's PC build is
+unoptimized, so it showed everything. FFX's PC port is optimized MSVC (/O2): it kept MsDebugFullItem's
+dead search, a value carried around a loop that also makes calls. Dead straight-line arithmetic like
+BattleRollStatusHit's would likely be deleted there (unverified). When PC shows nothing, the traces in
+the PS2 asm are all there is: Switch and the other PS2 builds are optimized too.
 
 - **A guard that is always true = a variable with more writes than the target shows.**
   MsDebugFullItem's `bltz` on a slot that is always `i` needed `slot = -1`, `slot = j` on the first
