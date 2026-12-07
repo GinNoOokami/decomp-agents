@@ -150,6 +150,7 @@ pass differs, and a match that needs one is a lever until other files give the s
 | Same instructions in a different order; load/store order; hoisting; movn/movz selects in loops | order-and-scheduling.md |
 | Exits, tail calls, switch dispatch, loop shape, branch layout, merged/duplicated tails | control-flow.md |
 | Masks, signedness, bitfields, casts, reassociation, struct/array shapes, globals | types-and-shapes.md |
+| Always-true guard, register holding an unread constant, unexplained copies (dead source code) | types-and-shapes.md |
 | m2c output that misleads (arguments, callee params, inlined copies) | m2c-traps.md |
 | Link/size errors, .rodata/.bss ownership, delay slot only, assembler, inline asm | build-and-asm.md |
 | How to compile, compare, probe and trust tool results | tools-and-verification.md |
