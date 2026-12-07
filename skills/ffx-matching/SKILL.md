@@ -92,8 +92,11 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
    PC body through a known PC caller's callees (TkScanControler's counterpart calls 0x889940 twice).
    When a run of neighbours all show wrong swfill rows, pair the whole run once with
    `swrun.py FUNC -n 10` (1BC308 item getters, 2026-12-03: five separate lookups).
-   Always do the Switch lookup (it is also the naming evidence); stop gathering the rest once one
-   counterpart pins the shape or the first compile matches.
+   Always do the Switch lookup (it is also the naming evidence). Switch (clang) fixes behaviour,
+   never the gcc source shape: before the second round of shape variants, also find the PC
+   counterpart (its address, or how it was searched and not found). Only a first-compile match skips
+   it. MsDebugFullItem was parked without opening PC; PC `FUN_007849d0` had the spare-slot search
+   the match needed (the second parked function later matched from PC).
    **Other decomps' C (khasinski, Rozelette) only when struggling** (user, 2026-11-28: hints and
    reviews come from the asm, Switch and PC, not from someone's matched body). "Struggling" = a
    near-match stuck after the flag check and a sweep, or stuck.md. Then `khfunc.py FUNC --pull`
