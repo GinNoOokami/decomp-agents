@@ -85,16 +85,17 @@
   strength reduction, so a pointer stepped apart from the counter is in the source (`if (x == *p++)
   return i + 4;` in `for (i = 0;; i++)`; 180 indexed forms failed). A bounded `for`
   loop is reduced by gcc itself. Read raw `-dL` `.loop` output (rtl.py's cut dumps drop it).
-- **Short search loops nested in a loop** (MsDebugFullItem, parked; RTL dumps 2026-12-03): jump.c's
+- **Short search loops nested in a loop** (MsDebugFullItem; RTL dumps 2026-12-03): jump.c's
   `duplicate_loop_exit_test` copies a `for`/`while` body under 20 insns with no label in front of the
   loop (the "peeled" `a[0]` test m2c shows), and the copy's mismatch branch enters the loop mid-way, so
   loop.c logs `Loop at N ignored due to multiple entry points` (with or without gcse); the outer scan then
-  hoists the inner address as a constant shared with outer stores. A base rebuilt per outer pass in front
-  of an inner loop means loop.c *accepted* that inner loop (inner loops run first; the outer scan skips
-  `REGNO >= max_reg_before_loop`). Accepted natural forms seen: explicit `a[0]` test + `while (++j < N)`,
-  `do {} while`, a call in the body (MsSaveItemUse) — all strength-reduced; a search ended by `j = N` or a
-  found flag keeps `j * 2` (`Increment value can't be calculated`) but isn't peeled. Check the `.loop`
-  dump's "ignored"/"phony" lines before trying loop forms.
+  hoists the inner address as a constant shared with outer stores. A base rebuilt per outer pass does
+  *not* prove loop.c accepted the inner loop: MsDebugFullItem's match keeps the multiple-entry inner loop,
+  and its per-pass base and unused register come from a second test in the body whose code is later
+  deleted. That was a spare-slot check (`a[j] == 0xFF && slot < 0` → `slot = j`, then `slot = i`). GCSE
+  shares the scaled index across both reads, and the dead path and its constant vanish after regalloc.
+  A target register used by nothing points to a deleted path like this. Before deriving loop forms,
+  get the PC counterpart: it kept the check. Check the `.loop` dump's "ignored"/"phony" lines too.
 - **No unrolling at -O2:** straight-line target code = straight-line source (a constant 3-pass loop
   stayed a loop, func_001596A8).
 - **Multi-array loops:** the strength-reduced pointer starts at the array stored last in the body; the
