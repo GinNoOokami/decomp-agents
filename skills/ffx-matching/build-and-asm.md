@@ -10,6 +10,11 @@
   align:0x10` in symbol_addrs. Full-build after any match that changes .rodata ownership.
 - **Shared rodata literal:** when an asm sibling still uses a string symbol kept by INCLUDE_RODATA, the
   C must pass that extern, not a literal (+16 bytes otherwise).
+- **Which strings become literals:** a string whose `dlabel` sits in the function's own `.s` (its
+  only user) has no other emitter once the function is C: write it as a literal (an `extern D_`
+  links as undefined). Only strings with their own `D_….s` + `INCLUDE_RODATA` stay externs. A `""`
+  after a tag in splat's output is usually 8-byte string padding, not a string (func_001BC308,
+  2026-12-07: `"conf"`/`"party_data"`/`"wep_data"` literals, `"ply_data"`/`"menu_panel"` externs).
 - **A string no code references:** it has no label, so splat folds it into the label before it and it
   lives in that function's `.s`; once the function is C the string disappears and later `.rodata`
   moves up. Fix: a `D_<addr> = 0x<addr>;` entry in symbol_addrs.txt (the file is in address order:
