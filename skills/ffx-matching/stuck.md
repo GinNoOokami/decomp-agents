@@ -27,7 +27,10 @@ looked at" is never a reason to park.
   after 30+ variants never opened it) and source shapes (MsDebugFullItem: PC `FUN_007849d0`'s
   spare-slot search was the match; it was parked without PC). Read the PC decompile *and* the raw
   disassembly (`objdump`, pc-port memory recipe) when Ghidra's output is ambiguous.
-- The ref repos and matched siblings.
+- The ref repos and matched siblings. A sibling that shares the target's leftovers (a slot set to -1,
+  a `>= 0` guard) is used for its parts: transplant the part that explains them and compile it, never
+  drop it by inspection for other differences (MsDebugFullItem: MsSaveItemUse was ruled out as "not a
+  literal copy" while its free-slot search was the missing piece; types-and-shapes.md, dead source code).
 - These lesson files and Troubleshooting.md.
 - gcc source and RTL traces, each turned into concrete source shapes and tested
   (Sg_ScreenshotWrite: a trace and a permuter hint were never turned into the obvious test).

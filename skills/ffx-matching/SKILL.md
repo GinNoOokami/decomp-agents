@@ -121,6 +121,9 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
    Loop-shape gaps (hoisted or per-pass bases, stepped vs indexed addresses, peeled first tests): read
    the `.loop` dump's `Loop ... ignored` / `phony` / `giv ...` lines first (MsDebugFullItem: the
    deciding "multiple entry points" line came after ~5 rounds of loop variants; control-flow.md).
+   A trace shows what gcc does to a given shape, not which shape went in. When a target detail
+   stays unexplained after the trace, go back to the counterparts and siblings before more forms
+   (MsDebugFullItem: the trace was right, but the source lacked a dead spare-slot search that PC had).
 7. **Stubborn:** stuck.md (cover every idea source, tried tables, parking).
 8. **After a match:** full build (never while the user is building: `pgrep make` first). Once the
    match is in the tree (not for one that exists only in scratch): offer `tidy_externs.py`; rename

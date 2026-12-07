@@ -10,6 +10,30 @@
   mask and kept the terms apart. When a cleanup "needs" odd locals, a split shift or literal masks,
   suspect a missing type property (signedness, pointer vs int) first; cleanup isn't done when every
   removal fails, but when it reads like what the programmer typed.
+
+## Dead source code leaves traces
+
+gcc deletes dead paths, but they still shape GCSE, register allocation and loop handling. The C
+needs them back. MsDebugFullItem's missing piece was a spare-slot search whose result is overwritten.
+FF7 had the same kind of match, solved there from unoptimized PC source. Here the optimized PC port
+(MSVC) kept the dead path just as well.
+
+- **A guard that is always true = a variable with more writes than the target shows.**
+  MsDebugFullItem's `bltz` on a slot that is always `i` needed `slot = -1`, `slot = j` on the first
+  empty entry, then `slot = i`. Rebuild every write that would make the guard meaningful, even ones
+  that leave no instructions.
+- **Traces of a deleted path:** a register that holds a constant nobody reads (t6 = 0xFF, the
+  empty-slot marker), a second copy of a scaled index, a base rebuilt each pass for no visible reason
+  (control-flow.md, short search loops). For each, ask which deleted test would have used it; the
+  constant's value often names it.
+- **Debug and test routines are adapted from real ones:** expect the general routine's logic followed
+  by an override (search for a free slot, then `slot = i`), and redundant work (the top-up and the
+  search change nothing in the final inventory). Redundant code that a counterpart (PC first) or a
+  sibling routine backs is a candidate; code that only steers the compiler is still a lever
+  ("Unnatural code" above).
+- **Find the dead path in the counterparts:** PC keeps paths gcc deletes; Switch's clang may drop
+  them too. Then transplant the matching part of a sibling routine (MsSaveItemUse's free-slot search),
+  adapted to the target's own conventions (the 0xFF sentinel).
 - **Layouts may be padded to the hardware on purpose** (user's working hypothesis, 2026-11-26). The
   original authors align to the EE's 64-byte cache line everywhere (`Mem_SetAlignment(0x40)`,
   `ALIGN_64`, `ROUND_UP`/`ROUND_DOWN(x, 64)` in battle/tklib/movie code; DMA needs 16). An unread gap
