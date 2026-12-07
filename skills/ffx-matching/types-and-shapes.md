@@ -15,8 +15,12 @@
 
 gcc deletes dead paths, but they still shape GCSE, register allocation and loop handling. The C
 needs them back. MsDebugFullItem's missing piece was a spare-slot search whose result is overwritten.
-FF7 had the same kind of match, solved there from unoptimized PC source. Here the optimized PC port
-(MSVC) kept the dead path just as well.
+Harder case, FF7 `BattleRollStatusHit` (ff7-decomp `1153a48`): two unused differences and a level
+if/else that scales them produce no instructions at all, yet the match needs all of them. They were
+recovered only from the PC port's disassembly, checked before parking was suggested. A target with no
+trace of a statement can still need it: when the registers or schedule stay off with no explanation,
+read the PC body line by line for computations whose results go nowhere. FFX's optimized PC port
+(MSVC) keeps such paths too.
 
 - **A guard that is always true = a variable with more writes than the target shows.**
   MsDebugFullItem's `bltz` on a slot that is always `i` needed `slot = -1`, `slot = j` on the first
