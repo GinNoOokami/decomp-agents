@@ -78,7 +78,11 @@ Cheapest checks first; `vsweep pack` covers several of them in one call.
   `$USER$` copy used `k`). A stray copy (`daddu a2, a1, zero`) used only for a loop's first test = a
   variable assigned twice (one pointer reused for two strings), so CSE can't merge it; jump.c's
   `duplicate_loop_exit_test` gives the copied test fresh pseudos (found by the permuter in ~14k
-  iterations).
+  iterations). Big-function form (func_001BC308, 2026-12-07): the right struct and shape, but PRE-hoisted
+  `%hi` constants landed in the wrong saved registers (s6/s7/s8 chain, 318 words off). The fix was one
+  function-scope counter shared by an inner name loop and a later slot loop. Permuter hint: it reused
+  the later variable as a temp in the earlier loop (~17k iterations). When hoisted constants cascade,
+  try merging block-scoped counters with later function-scope ones before tracing gcse.
 - **Test the field, don't copy it first:** `if (desc.lsn == 0) ... else lsn = desc.lsn;` vs
   `lsn = desc.lsn; if (lsn == 0)` reallocates the whole function. A plain copy (`len = rest;`) is
   coalesced away.
