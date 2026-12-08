@@ -27,6 +27,11 @@ Problems the user hits repeatedly are in `~/dev/DecompNotes/FFX/Troubleshooting.
   An expression simplified for explanation is "for reading only" unless compiled (an explained
   `x & ~mask` got used as code and cost a `nor`). When several variants tie, report the simplest one,
   closest to the user's code.
+- **Unverified claims are labelled and offered, one by one.** Anything not compiled or proven from the
+  asm (an equivalence like "memcpy and a struct copy give the same code", a parameter's meaning, a
+  name taken from a counterpart) is said as unverified, with an offer to check that one claim. Never
+  state it as fact and never check claims from filtered output (MsSetSaveStartGame, 2026-12-07: a
+  grep-filtered compile hid the differing tail; "&count" came from a Switch local, not our header).
 - **"Can it match with X?" gets yes or no first.** "Yes" only with a compiled MATCH of a form that
   uses X alone, nothing outside it (no extra literal, cast or local); quote that form. A match that
   needs something beyond X is "no form found yet", then the closest X-only score and the form that
