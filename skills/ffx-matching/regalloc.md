@@ -57,6 +57,13 @@ Cheapest checks first; `vsweep pack` covers several of them in one call.
 - **local-alloc pads lifetimes by one insn** (func_001596A8, `fake_birth`/`fake_death`): a pseudo
   born right after another dies conflicts on the first try. A swap between adjacent short temps =
   a sched1 order difference (often PRE-hoisted `%hi`s as fillers); read `.sched`, not the source.
+  Count slots with `rtl.py FUNC --cycles UID` (sched1 issue table): the r5900 issues two per cycle,
+  an anti-dependence after a call costs 1, so the next call's pointer load outranks every filler.
+  A filler lands right after a call only by issuing in the call's own cycle, i.e. when one is left
+  over. Ask "which source adds or removes one filler" (a hoisted high, a USE), not "which order".
+  Only pseudos in one block with one death are local (`REG_BASIC_BLOCK`/`REG_N_DEATHS` from flow,
+  never recomputed). An indirect call's pointer load always sits right before its call (`expand_call`
+  loads it after the arguments), so no source puts code between them (func_001596A8, 2026-12-09).
 
 ## Variables and their shapes
 
