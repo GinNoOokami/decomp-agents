@@ -56,7 +56,8 @@ past splits: `~/dev/DecompNotes/FFX/FileBoundaries.md`; system ranges: `FFX/Syst
 2. **Reference projects** (leads):
    - khasinski `tu_map.tsv` (`splitscan.py khasinski ADDR` converts its PAL rows to ours). Note its confidence column; its edges are statistical.
    - Rozelette's yaml/src (`ref/rozelette-ffx/SLPS_250.88.yaml`), Sony sources in `ref/globe`.
-3. **Switch order:** first loop `swfunc.py ADDR` over the candidate edge addresses (one line each:
+3. **Switch order:** for a whole range, `swruns.py LO HI` first: runs that stay in order on Switch, with a
+   mark where a run crosses one of our edges (= likely one file; a jump inside a file is weaker). Then loop `swfunc.py ADDR` over the candidate edge addresses (one line each:
    Switch name, alpha strings); then `swrun.py FUNC --anchor SwitchName -n 12` only with FUNC's
    own Switch name as the anchor (a neighbour's name aligns the wrong pair, 1CCAF8). Switch
    name runs in `builds/switch/out/functions.tsv` (grep a prefix). When `swfill.py` has no anchors

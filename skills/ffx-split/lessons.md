@@ -39,3 +39,7 @@ keeps the cases.
   names; that effect run is PS2 0x1CCDF0-0x1CFF60 (swpair `MsEffectStart`/`MsMagicEffectEnd`),
   and khasinski names the range command/target code. Map the Switch neighbour block back to PS2
   before trusting a gap's rows.
+- **Switch runs reshape a broad split** (battle core, 2026-12-09): a tentative 27-file split from `.bss` chains
+  and khasinski edges had four edges cutting Switch runs (1C0B60, 1CED80, 1DBF28, 1DFB18) and four files with
+  Switch jumps plus name changes inside (1C84D8, 1CBB70, 1D9DD0, 1E49B0); swfill names were wrong for three
+  groups (`MsLimitType*` is 1E2228, not 1D4798). Run `swruns.py` before choosing tentative edges.
