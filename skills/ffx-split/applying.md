@@ -30,6 +30,10 @@ object):
 - Names: `ADDR_topic` files in our own folders (`game/battle/1CED80_status_effect`; `game/atel/`, `common/`,
   `lib/`): the address keeps link order and marks the name tentative; the topic is broad, lowercase, full words
   (a Switch/khasinski reading is a lead, so no original-looking names). Original names replace them when found.
+  **Names step:** propose a topic only with `filesamples.py LO HI` (script-picked names per file, source-tagged,
+  named vs matched counts), and check the topic fits every sample. Adopt (rename the file) only when matched C
+  covers most of the file; other topics stay candidates in the system note (battle: BattleSystem.md "Files at a
+  glance") until matching adds evidence (user, 2026-12-09). Never report named counts as matched.
   Each segment name distinct.
 - Folder: by default the SystemSplit.md block the address is in (link order), not who calls it.
   When callers point elsewhere (1DBA28: getters called mostly from menu code at 0x22/0x24xxxx),

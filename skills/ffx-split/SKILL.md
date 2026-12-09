@@ -68,6 +68,9 @@ past splits: `~/dev/DecompNotes/FFX/FileBoundaries.md`; system ranges: `FFX/Syst
    block's neighbours on both sides in both builds (Switch neighbours' PS2 addresses via
    `swfunc.py --sw NAME`). Different neighbours on both sides = the block moved alone (own file);
    a function that moves with a block belongs to it (1CCA48: the trio vs `MsGetEffID`).
+   Never describe or name a group from `swfill` edge rows: group contents come from `swruns.py` runs, pairs
+   and matched C, and a name already in `symbol_addrs.txt` elsewhere rules a row out (`taken:ADDR` flag;
+   2026-12-09: 24 rows over 1AF888-1B3250 named functions matched in 1B8920/1BC308).
    `swfill.py` far from its anchors (`edgeN` with big N) is unreliable, and between anchors where
    Switch moved a block it names the wrong block outright (1CCA48: "Effect" names on command code);
    check a run's names against the Switch neighbour block's PS2 addresses. No swpair row is not
