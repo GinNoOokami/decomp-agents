@@ -27,8 +27,10 @@ object):
     - [0x46E1B0, rodata, 56E1B0]
 ```
 
-- Names: address-named files in our own folders (`game/battle/`, `game/atel/`, `common/`, `lib/`);
-  each segment name distinct.
+- Names: `ADDR_topic` files in our own folders (`game/battle/1CED80_status_effect`; `game/atel/`, `common/`,
+  `lib/`): the address keeps link order and marks the name tentative; the topic is broad, lowercase, full words
+  (a Switch/khasinski reading is a lead, so no original-looking names). Original names replace them when found.
+  Each segment name distinct.
 - Folder: by default the SystemSplit.md block the address is in (link order), not who calls it.
   When callers point elsewhere (1DBA28: getters called mostly from menu code at 0x22/0x24xxxx),
   say so in the proposal and let the user choose. While every function is still `INCLUDE_ASM`, a
