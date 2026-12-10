@@ -44,6 +44,11 @@
   pointer that walks** (`entry++`). Apply across the TU.
 - **A variable reused for a second meaning** (count, then chance out of 256) keeps one name when the
   match needs one variable; a short comment on the reassigning line explains the switch.
+- **Flags: list every value and every test before naming.** Every caller's argument (tail jumps
+  `j NAME` and Switch calls included) and every reader of a stored copy, then name what nonzero
+  means across all of them (MsBattleExe, 2026-12-09: `loadOnly` from one function's branches; the
+  callers pass only -1/0, the readers truth-test, and nonzero also sizes the buffer for both
+  languages: `isPreload`).
 - **Full words** unless the original names abbreviate (`Btl`, `Ms`, `Num`, `CDpos` are original):
   `fieldOffset`, not `fieldOfs`; `Debug…`, not `Dbg…`.
 

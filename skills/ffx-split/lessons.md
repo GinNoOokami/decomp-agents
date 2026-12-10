@@ -43,3 +43,7 @@ keeps the cases.
   and khasinski edges had four edges cutting Switch runs (1C0B60, 1CED80, 1DBF28, 1DFB18) and four files with
   Switch jumps plus name changes inside (1C84D8, 1CBB70, 1D9DD0, 1E49B0); swfill names were wrong for three
   groups (`MsLimitType*` is 1E2228, not 1D4798). Run `swruns.py` before choosing tentative edges.
+- **A tentative file name is ours: rename it when evidence widens the file** (1ACEA8, 2026-12-09): Switch kept
+  `MsSetDebugMagic`/`MsCountryCheckAsia` in the battle-init run, but `_battle_init` didn't fit them; the file
+  already held country, debug and getter code, so it became `1ACEA8_battle_main` instead of keeping a
+  three-function 1AF888 with no shared data. Judge placement by signals, then fix the name.

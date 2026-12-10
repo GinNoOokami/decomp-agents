@@ -20,6 +20,8 @@
     groups out when the home exists).
 - **Check callers before adding a header entry:** `grep -rlE "(jal|j) +NAME\b" asm/jp_intl` plus
   C uses (`symuse.py NAME`).
+- **Insert into an address-ordered header list by checking both neighbours** of each new line (MsBattleInit
+  cleanup, 2026-12-09: two prototypes landed after a higher address in `battle.h`, fixed a session later).
 - **File-local data externs** go in one block at the top of the .c (sorted by section, then
   address), never scattered above functions.
 - **Return types from evidence:** callers' use of v0 decides `void` vs a value for wrappers; Switch
