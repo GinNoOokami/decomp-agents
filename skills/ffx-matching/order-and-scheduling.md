@@ -16,6 +16,10 @@
   "not order" was claimed; the fix moved another statement first).
 - When several orders match, prefer the PC port's order (func_00163D20, func_00164A70 end stores).
 - **Store hint:** the value loaded last goes in v1 and is stored first.
+- **Chained assignments** (`a = b = K;`) are normal init code, not quirks: they change which store is a
+  constant register's last use, which reorders a block of constant stores (MsBattleExe: two-field `-1`/`0xFF`
+  chains and `unk212C = unk2142 = 1` fixed the order; first tagged as quirks, user: not unusual).
+  Same constant as `s8 -1` and `u8 0xFF` = one register; target loading 255 separately means a `u8` field.
 
 ## Reading order constraints from the asm
 
