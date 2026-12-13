@@ -40,6 +40,15 @@
   after `sw`. Group the target's stores by which reload they use: each group is one source run, word
   stores first, its byte store last (func_0015F7E0: 143 -> 44 differing in one step).
 - **A flag polled in a wait loop** needs `extern volatile` (func_00255158).
+- **A load in a plain (non-likely) branch's delay slot was before the test in the source.** reorg
+  (`fill_slots_from_thread`) never moves a trapping insn (a load through a pointer) into a non-annulled
+  branch slot from either thread; only the backward scan, which has no trap check, puts it there. Ours
+  showing a copy of the branch target's first insn in that slot (a duplicated `slti`), or the load in
+  the next `jal`'s slot where the target has `nop`, = our load is still inside the `if`. Calls are
+  filled before branches (`fill_simple_delay_slots (1)` then `(0)`). Before trying shapes, check the
+  alpha build for a debug print that used the value (MsBtlReadPlayerProcess: `chr->unk4` loaded early
+  into a local the alpha prints at the end; the second early load, `chr->model`, has no visible use in
+  alpha either and stays a `quirk:`).
 
 ## Alias sets and options
 
